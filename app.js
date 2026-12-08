@@ -1,5 +1,5 @@
 /* ===== EDIT ME ===== */
-const CONFIG={herName:"Tigididay",year:2026,month:12,day:12,hour:0,minute:0};
+const CONFIG={herName:"Tigididay",year:2026,month:11,day:12,hour:0,minute:0};
 /* ==================== */
 const PAGES=[["index.html","🏠"],["jukebox.html","🎵"],["maze.html","🧩"],["bouquet.html","🥕"],["quiz.html","❓"],["ring.html","💍"],["letter.html","💌"],["gallery.html","🖼️"]];
 const target=()=>new Date(CONFIG.year,CONFIG.month-1,CONFIG.day,CONFIG.hour,CONFIG.minute);
