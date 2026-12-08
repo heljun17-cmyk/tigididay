@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Jukebox</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Pacifico&display=swap" rel=stylesheet><link rel=stylesheet href=style.css>
+<style>.jb{width:260px;height:340px;margin:20px auto;background:linear-gradient(#2f7a52,#1d4a34);border-radius:130px 130px 20px 20px;border:6px solid var(--gold);position:relative;box-shadow:0 20px 40px #1d4a3466}
+.lights{position:absolute;top:18px;left:50%;transform:translateX(-50%);display:flex;gap:10px}.lights i{width:14px;height:14px;border-radius:50%;background:#ffd6e0;opacity:.4}.on .lights i{animation:bl 1s infinite}.lights i:nth-child(2){animation-delay:.3s!important}.lights i:nth-child(3){animation-delay:.6s!important}@keyframes bl{50%{opacity:1;box-shadow:0 0 14px var(--p)}}
+.disc{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,var(--p) 0 12%,#111 13% 38%,#222 39% 41%,#111 42% 68%,#222 69% 71%,#111 72%);position:absolute;top:60px;left:45px;border:4px solid var(--gold)}.on .disc{animation:sp 3s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.slot{position:absolute;bottom:26px;left:40px;right:40px;height:50px;background:#10301f;border-radius:12px;display:grid;place-items:center;color:var(--gold);font-size:.95rem}.note{font-size:2rem;position:absolute;opacity:0}.on .note{animation:fl 3s infinite}@keyframes fl{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-120px) rotate(30deg)}}</style></head>
+<body data-page=jukebox><main><h1>Our Jukebox 🎵</h1><p class=sub>Press play, this song is just for you</p>
+<div class=jb id=jb><div class=lights><i></i><i></i><i></i></div><div class=disc></div><span class=dc style="left:-52px;bottom:6px">🐱</span><span class=dc style="right:-52px;bottom:6px;animation-delay:.3s">😸</span><span class=note style="left:-14px;top:120px">🎶</span><span class=note style="right:-14px;top:150px;animation-delay:1.2s">🎵</span><div class=slot id=slot>♪ ready ♪</div></div>
+<button class=btn id=play>▶ Play</button><p class=sub id=msg></p></main>
+<audio id=au src="assets/audio/happy-birthday.mp3" loop></audio>
+<script src=app.js></script><script>
+const au=document.getElementById('au');let started=false;
+play.onclick=()=>{au.play().then(()=>{started=true;jb.classList.add('on');play.disabled=true;play.textContent='🎶 Now playing…';slot.textContent='Happy Birthday 💚';msg.textContent='Enjoy the music, then explore with the icons below 👇'}).catch(()=>toast('Add happy-birthday.mp3 to assets/audio'))};
+// once started, music never stops (loops forever and restarts if anything pauses it)
+au.addEventListener('pause',()=>{if(started)au.play().catch(()=>{})});
+au.addEventListener('ended',()=>{if(started){au.currentTime=0;au.play()}});
+</script></body></html>

@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Bouquet</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Pacifico&display=swap" rel=stylesheet><link rel=stylesheet href=style.css>
+<style>.bq{position:relative;width:320px;height:400px;margin:10px auto}.st{position:absolute;bottom:110px;left:50%;width:5px;margin-left:-2px;background:#2f7a52;border-radius:4px;transform-origin:bottom;transform:rotate(var(--a)) scaleY(0);animation:gr 1s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:var(--dl)}
+.st span{position:absolute;top:-26px;left:50%;font-size:3rem;transform:translateX(-50%) rotate(calc(var(--a)*-1));cursor:pointer;transition:.3s;display:block;line-height:1;animation:sw 3s ease-in-out infinite}.st span:hover{transform:translateX(-50%) rotate(calc(var(--a)*-1)) scale(1.4)}
+@keyframes gr{to{transform:rotate(var(--a)) scaleY(1)}}@keyframes sw{50%{margin-top:-4px}}
+.wrap{position:absolute;bottom:0;left:50%;margin-left:-90px;width:180px;height:170px;background:linear-gradient(135deg,#fff3d6,#f3d9a4);clip-path:polygon(0 0,100% 0,62% 100%,38% 100%);z-index:3;display:grid;place-items:start center;padding-top:44px;font-size:2rem}
+.wrap2{position:absolute;bottom:0;left:50%;margin-left:-90px;width:180px;height:170px;background:#ffb3c6;clip-path:polygon(0 0,35% 0,50% 100%,38% 100%);z-index:4;opacity:.55}</style></head>
+<body data-page=bouquet><main><h1>A Veggie Bouquet 🥕</h1><p class=sub>Because you're not like the other girls, fresh, unique &amp; one of a kind. Tap the veggies!</p>
+<div class=bq id=bq><div class=wrap>🎀</div><div class=wrap2></div><div class=peek onclick="cap.textContent='Meow! I helped pick these veggies for you 🥕🐱';confetti(10)">😸</div></div><p class=sub id=cap>Tap a vegetable 💚</p></main>
+<script src=app.js></script><script>
+const V=[['🥕',-52,'Carrot: you make my life sweeter'],['🌽',-34,'Corn: I\'m so corn-y for you'],['🥦',-17,'Broccoli: I love you a whole bunch (-li)'],['🍅',0,'Tomato: you\'re one in a tomato-million'],['🥬',17,'Lettuce: let us stay together forever'],['🍆',34,'Eggplant: you\'re egg-stra special'],['🌶️',52,'Chili: you make my heart spicy']];
+V.forEach(([e,a,t],i)=>{const s=document.createElement('div');s.className='st';s.style.cssText=`--a:${a}deg;--dl:${i*.15}s;height:${230-Math.abs(a)*.8}px`;const sp=document.createElement('span');sp.textContent=e;sp.style.animationDelay=i*.4+'s';sp.onclick=()=>{cap.textContent=t;confetti(8)};s.append(sp);bq.append(s)});
+</script></body></html>

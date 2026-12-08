@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Pacifico&display=swap" rel=stylesheet><link rel=stylesheet href=style.css>
+<style>.in{width:100%;font:inherit;font-size:1.2rem;padding:14px 18px;border:3px solid var(--l);border-radius:18px;text-align:center;outline:0;background:#fff;transition:.2s;margin:10px 0}.in:focus{border-color:var(--g)}.in.ok{background:#c9f2d6;border-color:var(--g)}.in.no{background:#ffd3dc;border-color:#e46a86;animation:sh .4s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}.bar{height:10px;background:#fff;border-radius:9px;overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;background:var(--g);transition:.5s}.qc{font-size:3.4rem;transition:.3s}.alt{background:#fff;color:var(--g);box-shadow:0 6px 0 var(--l)}</style></head>
+<body data-page=quiz><main><h1>How Well Do You Know Us? ❓</h1><div class=card><div class=bar><i id=bar></i></div><div class=qc id=qc>🐱</div><h2 id=qt style="margin-bottom:6px"></h2>
+<input class=in id=inp placeholder="Type your answer here…" autocomplete=off><div><button class=btn id=chk>Submit 🐾</button><button class="btn alt" id=hb>💡 Hint</button></div><p id=fb class=sub></p></div></main>
+<script src=app.js></script><script>
+/* EDIT QUESTIONS HERE
+   q = the question | a = accepted answers (add more spellings/alternatives) | h = optional hint
+   Capital letters, extra spaces and punctuation are ignored when checking. */
+const QS=[
+{q:"When did we first meet?",a:["10/17/2026"],h:"M/D/Y"},
+{q:"When is my birthdate",a:["12/17/1997"],h:"M/D/Y"},
+{q:"Where did we first meet?",a:["robinson"],h:"RS"},
+{q:"Where was our first date?",a:["sodam"],h:"S"},
+{q:"What's my nickname for you?",a:["mi", "mommy", "baby"],h:"walay hint"},
+{q:"First gift nako nimo",a:["wearable blanket", "blanket"],h:"wearable"},
+{q:"kanto kuridas ❌",a:["kampo teroritmo"],h:"k**** t*******o ✅"},
+{q:"My fav toy?",a:["kiffy", "bilat"],h:"k,b"},
+{q:"date ko nimo gisugot",a:["11/13/2026"],h:"M/D/Y"},
+{q:"love mo ako?",a:["yes", "oo"],h:"walay hint"},
+{q:"bakit mo ako love?",a:["kase love kita"],h:"walay hint"}];
+const SND={ok:'assets/audio/correct.mp3',no:'assets/audio/wrong.mp3'};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+let i=0,sc=0,lock=false,cur,miss=false;
+function show(){lock=false;miss=false;fb.textContent='';qc.textContent='🐱';
+if(i>=QS.length){inp.style.display=chk.style.display=hb.style.display='none';qt.textContent=`You got ${sc}/${QS.length} on the first try 💚`;qc.textContent=sc>=QS.length/2?'😻':'😽';bar.style.width='100%';if(sc>=QS.length/2)confetti();return}
+bar.style.width=i/QS.length*100+'%';qt.textContent=`${i+1}. ${QS[i].q}`;inp.value='';inp.className='in';inp.focus();hb.style.display=QS[i].h?'inline-block':'none'}
+function submit(){if(lock||!inp.value.trim())return;if(cur){cur.pause();cur.currentTime=0}
+if(QS[i].a.some(x=>norm(x)===norm(inp.value))){lock=true;inp.className='in ok';cur=sfx(SND.ok);confetti(30);qc.textContent='😸';fb.textContent='Correct! 🎉';if(!miss)sc++;setTimeout(()=>{i++;show()},1800)}
+else{miss=true;inp.className='in';void inp.offsetWidth;inp.classList.add('no');cur=sfx(SND.no);qc.textContent='😿';fb.textContent='Wrong, try again 😢';inp.select()}}
+chk.onclick=submit;hb.onclick=()=>fb.textContent='💡 '+QS[i].h;inp.onkeydown=e=>{if(e.key==='Enter')submit()};
+show();
+</script></body></html>

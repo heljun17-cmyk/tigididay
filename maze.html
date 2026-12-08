@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Maze</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Pacifico&display=swap" rel=stylesheet><link rel=stylesheet href=style.css>
+<style>canvas{width:min(92vw,400px);border-radius:20px;background:#fff;box-shadow:0 10px 30px #1d4a3440;touch-action:none}.pad{display:grid;grid-template-columns:repeat(3,56px);gap:6px;justify-content:center;margin-top:14px}.pad button{height:56px;border:0;border-radius:16px;background:#fff;font-size:1.4rem;box-shadow:0 4px 0 var(--g)}.pad button:active{transform:translateY(3px)}</style></head>
+<body data-page=maze><main><h1>Find Me 🧩</h1><p class=sub>Guide yourself through the maze to reach me, and collect the kitties on the way! 🐱</p>
+<canvas id=cv width=340 height=340></canvas>
+<div class=pad><i></i><button data-d="0,-1">⬆️</button><i></i><button data-d="-1,0">⬅️</button><button data-d="0,1">⬇️</button><button data-d="1,0">➡️</button></div>
+<button class=btn onclick=location.reload()>🔄 New maze</button></main>
+<div class=modal id=win><div class=card><h1 style="font-size:2rem">You found me! 💚</h1><p style="font-size:2rem">😻 meow! 🐾</p><p>Your prize is a memory of us</p><img id=prize class=prize><button class=btn onclick="win.classList.remove('show')">Yay! 🎉</button></div></div>
+<script src=app.js></script><script>
+/* IMAGES: put your files in assets/img/ */
+const IMG={her:'assets/img/her.jpg',you:'assets/img/you.jpg',prize:'assets/img/us.jpg'};
+img(prize,IMG.prize,'📸');
+const C=8,N=2*C+1,S=340/N,cx=cv.getContext('2d');
+const g=Array.from({length:N},()=>Array(N).fill(1));
+(function carve(x,y){g[y][x]=0;[[2,0],[-2,0],[0,2],[0,-2]].sort(()=>Math.random()-.5).forEach(([a,b])=>{const nx=x+a,ny=y+b;if(nx>0&&ny>0&&nx<N-1&&ny<N-1&&g[ny][nx]){g[y+b/2][x+a/2]=0;carve(nx,ny)}})})(1,1);
+const P={x:1,y:1},F={x:N-2,y:N-2};const cats=[],opens=[];let got=0;g.forEach((r,y)=>r.forEach((v,x)=>{if(!v&&!(x==1&&y==1)&&!(x==N-2&&y==N-2))opens.push([x,y])}));opens.sort(()=>Math.random()-.5).slice(0,5).forEach(([x,y])=>cats.push({x,y}));
+function load(s){const i=new Image();i.src=s;return i}const her=load(IMG.her),you=load(IMG.you);
+function face(i,p,e,col){cx.save();cx.beginPath();cx.arc(p.x*S+S/2,p.y*S+S/2,S/2+1,0,7);cx.fillStyle=col;cx.fill();cx.clip();if(i.complete&&i.naturalWidth)cx.drawImage(i,p.x*S,p.y*S,S,S);else{cx.font=S*.8+'px serif';cx.textAlign='center';cx.fillText(e,p.x*S+S/2,p.y*S+S*.8)}cx.restore();cx.strokeStyle=col;cx.lineWidth=2;cx.beginPath();cx.arc(p.x*S+S/2,p.y*S+S/2,S/2+1,0,7);cx.stroke()}
+function draw(){cx.clearRect(0,0,340,340);g.forEach((r,y)=>r.forEach((v,x)=>{if(v){cx.fillStyle='#3f8f5f';cx.beginPath();cx.roundRect(x*S+1,y*S+1,S-2,S-2,5);cx.fill()}}));cx.font=S*.8+'px serif';cx.textAlign='center';cats.forEach(c=>cx.fillText('🐱',c.x*S+S/2,c.y*S+S*.8));face(you,F,'🧑','#e8c468');face(her,P,'👩','#ffb3c6')}
+let done=false;function mv(dx,dy){if(done)return;const nx=P.x+dx,ny=P.y+dy;if(g[ny]&&g[ny][nx]===0){P.x=nx;P.y=ny;const k=cats.findIndex(c=>c.x==nx&&c.y==ny);if(k>-1){cats.splice(k,1);got++;sfx('assets/audio/meow.mp3');toast('meow! 🐱 '+got+'/5')}draw();if(nx==F.x&&ny==F.y){done=true;confetti();setTimeout(()=>win.classList.add('show'),500)}}}
+her.onload=you.onload=draw;draw();
+addEventListener('keydown',e=>{const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(m){e.preventDefault();mv(...m)}});
+document.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>mv(...b.dataset.d.split(',').map(Number)));
+let t0;cv.ontouchstart=e=>t0=e.touches[0];cv.ontouchend=e=>{const t=e.changedTouches[0],dx=t.clientX-t0.clientX,dy=t.clientY-t0.clientY;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;Math.abs(dx)>Math.abs(dy)?mv(Math.sign(dx),0):mv(0,Math.sign(dy))};
+</script></body></html>

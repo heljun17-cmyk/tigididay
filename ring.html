@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ring</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Pacifico&display=swap" rel=stylesheet><link rel=stylesheet href=style.css>
+<style>.bx{position:relative;width:220px;height:200px;margin:90px auto 20px;cursor:pointer;perspective:600px}.base{position:absolute;bottom:0;width:100%;height:110px;background:linear-gradient(#2f7a52,#1d4a34);border-radius:14px;box-shadow:0 14px 30px #1d4a3466}.lid{position:absolute;bottom:100px;width:100%;height:60px;background:linear-gradient(#3f8f5f,#2f7a52);border-radius:14px 14px 4px 4px;transform-origin:top;transform-origin:bottom;transition:1s cubic-bezier(.3,1.5,.5,1);z-index:3;display:grid;place-items:center;font-size:1.6rem}.bx.open .lid{transform:rotateX(110deg) translateY(10px)}
+.rg{position:absolute;left:50%;bottom:40px;font-size:3.6rem;transform:translateX(-50%) scale(.3);opacity:0;transition:1s .5s;z-index:2;cursor:pointer}.bx.open .rg{opacity:1;transform:translateX(-50%) translateY(-110px) scale(1)}
+.rg.glow{animation:gl 1.4s ease-in-out infinite;filter:drop-shadow(0 0 14px var(--gold)) drop-shadow(0 0 30px #fff)}@keyframes gl{50%{transform:translateX(-50%) translateY(-120px) scale(1.35) rotate(8deg)}}
+.sp{position:absolute;font-size:1.3rem;animation:tw 1.2s infinite;opacity:0}.glow~.sp{opacity:1}@keyframes tw{50%{transform:scale(1.6) rotate(40deg);opacity:.2}}#ms{opacity:0;transition:1s;font-family:Pacifico;font-size:1.5rem;margin-top:30px}#ms.show{opacity:1}</style></head>
+<body data-page=ring><main><h1>A Little Box 💚</h1><p class=sub id=hint>Tap the box…</p>
+<div class=bx id=bx><div class=lid>🎀</div><div class=base></div><div class=rg id=rg>💍</div>
+<div class=sit id=ct>🐱</div><span class=sp style="left:-10px;top:-20px">✨</span><span class=sp style="right:-10px;top:10px;animation-delay:.4s">✨</span><span class=sp style="left:30px;top:-70px;animation-delay:.8s">⭐</span><span class=sp style="right:30px;top:-60px;animation-delay:.2s">✨</span></div>
+<p id=ms>Forever with you is all I want 💍</p></main>
+<script src=app.js></script><script>
+bx.onclick=e=>{if(e.target===rg||!bx.classList.contains('open')===false)return;bx.classList.add('open');ct.textContent='😸';hint.textContent='Now tap the ring…'};
+rg.onclick=e=>{e.stopPropagation();rg.classList.add('glow');ct.textContent='😻';bx.classList.add('glowing');ms.classList.add('show');hint.textContent='';confetti(40)};
+</script></body></html>
