@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Gallery</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Pacifico&display=swap" rel=stylesheet><link rel=stylesheet href=style.css>
+<style>body{background:radial-gradient(ellipse at top,#3f8f5f,#1d4a34 70%);color:#f4faf1}main{max-width:900px}.wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:34px 22px;margin-top:30px}
+.fr{background:#fffdf4;padding:10px 10px 30px;border:8px solid var(--gold);box-shadow:0 14px 26px #0008,inset 0 0 12px #0003;position:relative;cursor:pointer;transition:.4s;transform:rotate(var(--r))}.fr:hover{transform:scale(1.07) rotate(0);z-index:5}
+.fr::before{content:'';position:absolute;top:-22px;left:50%;width:2px;height:22px;background:var(--gold)}.fr img,.fr .ph{width:100%;aspect-ratio:1;object-fit:cover;display:grid}.fr small{position:absolute;bottom:6px;left:0;right:0;color:var(--d);font-size:.85rem}
+.modal .card{color:var(--d)}</style></head>
+<body data-page=gallery><main><h1>Our Little Museum 🖼️</h1><p style="opacity:.8">Every picture is a memory worth keeping (psst, a few kitties are photobombing 🐱)</p><div class=wall id=w></div></main>
+<div class=modal id=m onclick="m.classList.remove('show')"><div class=card><img id=big><p id=bc></p></div></div>
+<script src=app.js></script><script>
+/* EDIT: put photos in assets/img/ and list them here */
+const P=[["g1.jpg","Our first photo"],["g2.jpg","That sweet day"],["g3.jpg","Us being silly"],["g4.jpg","Adventure time"],["g5.jpg","My favorite smile"],["g6.jpg","Together"]];
+P.forEach(([f,c],i)=>{const d=document.createElement('div');d.className='fr';d.style.setProperty('--r',(i%2?1.5:-1.5)+'deg');d.innerHTML=`<img><small>${c}</small>`;img(d.firstChild,'assets/img/'+f,'📷');if(i%3==1)d.insertAdjacentHTML('beforeend','<span class=pb>🐱</span>');d.onclick=()=>{big.src='assets/img/'+f;bc.textContent=c;m.classList.add('show')};w.append(d)});
+</script></body></html>
